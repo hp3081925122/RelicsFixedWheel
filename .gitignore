@@ -8,4 +8,5 @@ out/
 迁移文档.md
 *迁移文档*.md
 curseforge/game-versions.json
-curseforge/upload-*.json
+curseforge/upload-*
+curseforge/release-manifest.json
