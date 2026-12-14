@@ -1,0 +1,11 @@
+﻿.gradle/
+build/
+run/
+.idea/
+*.iml
+out/
+*.jar
+迁移文档.md
+*迁移文档*.md
+curseforge/game-versions.json
+curseforge/upload-*.json

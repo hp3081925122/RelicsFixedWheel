@@ -1,0 +1,10 @@
+{
+  "relics_fixed_wheel.configuration.title": "遗物固定轮盘配置",
+  "relics_fixed_wheel.configuration.fixed_wheel": "固定圆盘",
+  "relics_fixed_wheel.configuration.enabled": "启用固定圆盘与视角锁定",
+  "relics_fixed_wheel.configuration.castOnRelease": "松开轮盘键自动触发选中技能",
+  "relics_fixed_wheel.configuration.showRingBackdrop": "显示圆盘底环与扇区高亮",
+  "relics_fixed_wheel.configuration.cursorSensitivity": "圆盘指针灵敏度",
+  "relics_fixed_wheel.configuration.deadzoneRadius": "中心死区半径",
+  "relics_fixed_wheel.configuration.radiusScale": "圆盘半径倍率"
+}

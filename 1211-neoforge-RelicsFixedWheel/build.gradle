@@ -1,0 +1,104 @@
+// Minecraft 1.21.1 NeoForge ModDevGradle 构建脚本（Relics 0.12.13 独立客户端附属）
+plugins {
+    id 'java-library'
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+repositories {
+    mavenLocal()
+    maven { url = 'https://maven.neoforged.net/releases' }
+    maven {
+        name = 'Architectury'
+        url = 'https://maven.architectury.dev/'
+        content {
+            includeGroup 'dev.architectury'
+        }
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+base {
+    archivesName = "${project.mod_id}-${project.minecraft_version}-neoforge"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    // 复用 Relics 0.12.13 及其运行前置
+    implementation "maven.modrinth:relics-mod:${relics_version}"
+    runtimeOnly "maven.modrinth:shatterbyte-lib:${octolib_version}"
+    runtimeOnly "maven.modrinth:curios:${curios_version}"
+    runtimeOnly "dev.architectury:architectury-neoforge:${architectury_version}"
+}
+
+tasks.withType(ProcessResources).configureEach {
+    def replaceProperties = [
+            minecraft_version       : project.minecraft_version,
+            minecraft_version_range : project.minecraft_version_range,
+            neo_version             : project.neo_version,
+            neo_version_range       : project.neo_version_range,
+            loader_version_range    : project.loader_version_range,
+            relics_version_range    : project.relics_version_range,
+            mod_id                  : project.mod_id,
+            mod_name                : project.mod_name,
+            mod_license             : project.mod_license,
+            mod_version             : project.mod_version,
+            mod_authors             : project.mod_authors,
+            mod_description         : project.mod_description
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

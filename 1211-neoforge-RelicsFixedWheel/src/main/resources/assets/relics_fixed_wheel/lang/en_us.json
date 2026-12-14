@@ -1,0 +1,12 @@
+{
+  "relics_fixed_wheel.configuration.title": "Relics: Fixed Wheel Config",
+  "relics_fixed_wheel.configuration.section.relics_fixed_wheel.client.toml": "Fixed Wheel Settings",
+  "relics_fixed_wheel.configuration.section.relics_fixed_wheel.client.toml.title": "Fixed Wheel Settings",
+  "relics_fixed_wheel.configuration.fixed_wheel": "Fixed Wheel",
+  "relics_fixed_wheel.configuration.enabled": "Enable Fixed Wheel & Camera Lock",
+  "relics_fixed_wheel.configuration.castOnRelease": "Cast Selected Ability On Key Release",
+  "relics_fixed_wheel.configuration.showRingBackdrop": "Show Wheel Ring Backdrop & Highlight",
+  "relics_fixed_wheel.configuration.cursorSensitivity": "Wheel Cursor Sensitivity",
+  "relics_fixed_wheel.configuration.deadzoneRadius": "Center Deadzone Radius",
+  "relics_fixed_wheel.configuration.radiusScale": "Wheel Radius Scale"
+}

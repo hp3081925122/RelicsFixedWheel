@@ -1,0 +1,8 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+out/
+迁移文档.md
+*迁移文档*.md
